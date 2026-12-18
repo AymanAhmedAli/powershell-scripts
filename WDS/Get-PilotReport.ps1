@@ -6,6 +6,13 @@ param(
     [string[]]$Models = @('Dell', 'Lenovo')
 )
 Set-StrictMode -Version Latest
+foreach ($axis in @('Sites','Models')) {
+    $values = @(Get-Variable -Name $axis -ValueOnly)
+    if (!$values.Count -or @($values | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -or
+        @($values | Sort-Object -Unique).Count -ne $values.Count) {
+        throw "Provide unique nonblank entries for $axis"
+    }
+}
 $rows = @(Import-Csv -LiteralPath $Path -ErrorAction Stop)
 $stages = 'Boot','Windows','Domain','Apps','Validation'
 if (!$rows.Count) { throw 'Empty pilot file.' }

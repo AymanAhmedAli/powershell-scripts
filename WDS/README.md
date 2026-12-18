@@ -1,12 +1,28 @@
+![Ayman Ahmed — Multi-site Windows deployment across three sites and two laptop families](assets/overview.jpg)
+
 # Multi-site Windows deployment with WDS
 
 **Ayman Ahmed · Windows Server · PowerShell · Active Directory**
 
 How do you decide which laptops are ready for handover when three branches use two hardware families? A successful network boot answers only the first question. This lab models the remaining checks and highlights missing pilot coverage.
 
+[Run the lab](docs/Runbook.md) · [Investigate a failed domain join](docs/Case-study.md) · [Inspect sample runs](pilot.csv)
+
+## What the pilot revealed
+
+**6 expected pairs · 5 recorded runs · 2 ready for handover**  
+Synthetic example. Two pairs failed, one is incomplete and one has no evidence.
+
+| Tool | Runs on | Answers |
+| --- | --- | --- |
+| [Test-WdsHost](Test-WdsHost.ps1) | Windows lab server | Is WDS running and are both WIM files present and nonempty? |
+| [Get-EndpointReadiness](Get-EndpointReadiness.ps1) | Windows workstation | Does domain membership match, is trust healthy and are selected files present? |
+| [Get-PilotReport](Get-PilotReport.ps1) | Offline | Which site and model need attention, and where did progress stop? |
+| [Get-DeploymentSummary](Get-DeploymentSummary.ps1) | Offline | Does every expected pair have a complete passing run? |
+
 ## Deployment design
 
-I worked on a Windows Server 2022 lab and Windows Server 2025 deployments across three branches. The design uses custom WinPE images, Windows installation media, domain integration and application provisioning. This independent public edition covers **host checks and pilot reporting**. All sample results are synthetic. No production files or OS media are included.
+I worked on a Windows Server 2022 lab and Windows Server 2025 deployments across three branches. The design uses custom WinPE images, Windows installation media, domain integration and application provisioning. This independent public edition covers **host checks, endpoint verification and pilot reporting**. All sample results are synthetic. No production files or OS media are included.
 
 ```mermaid
 flowchart TD
@@ -26,7 +42,9 @@ From this folder in PowerShell 5.1 or later, run the following commands. No doma
 
 ```powershell
 ./Get-PilotReport.ps1 | Format-Table
+./Get-DeploymentSummary.ps1
 ./Test-PilotReport.ps1
+./tests/Test-EdgeCases.ps1
 ```
 
 Expected results for [pilot.csv](pilot.csv)
