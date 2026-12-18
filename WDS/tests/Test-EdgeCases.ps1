@@ -25,7 +25,7 @@ function Assert-Rejected {
     }
 }
 Assert-Rejected -Lines @($fixture[0],$fixture[1],$fixture[1]) -Expected 'Select one run'
-Assert-Rejected -Lines @($fixture[0],'North,Dell,01,Fail,Pass,Pending,Pending,Pending') -Expected 'Out-of-order'
-Assert-Rejected -Lines @($fixture[0],'North,Dell,01,Oops,Pass,Pass,Pass,Pass') -Expected 'Bad value'
-Assert-Rejected -Lines @($fixture[0],'East,Dell,01,Pass,Pass,Pass,Pass,Pass') -Expected 'Unknown site'
+Assert-Rejected -Lines @($fixture[0],'North,Model-A,01,Fail,Pass,Pending,Pending,Pending') -Expected 'Out-of-order'
+Assert-Rejected -Lines @($fixture[0],'North,Model-A,01,Oops,Pass,Pass,Pass,Pass') -Expected 'Bad value'
+Assert-Rejected -Lines @($fixture[0],'East,Model-A,01,Pass,Pass,Pass,Pass,Pass') -Expected 'Unknown site'
 'Summary and four rejection cases passed.'

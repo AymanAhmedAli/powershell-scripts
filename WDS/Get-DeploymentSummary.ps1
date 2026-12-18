@@ -3,7 +3,7 @@
 param(
     [string]$Path = (Join-Path $PSScriptRoot 'pilot.csv'),
     [string[]]$Sites = @('North','Central','South'),
-    [string[]]$Models = @('Dell','Lenovo')
+    [string[]]$Models = @('Model-A','Model-B')
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'

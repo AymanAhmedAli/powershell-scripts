@@ -1,14 +1,14 @@
-![Ayman Ahmed — Multi-site Windows deployment across three sites and two laptop families](assets/overview.jpg)
+![Ayman Ahmed — Multi-site Windows deployment in an independent lab with synthetic data](assets/overview.jpg)
 
 # Multi-site Windows deployment with WDS
 
 **Ayman Ahmed · Windows Server · PowerShell · Active Directory**
 
-How do you decide which laptops are ready for handover when three branches use two hardware families? A successful network boot answers only the first question. This lab models the remaining checks and highlights missing pilot coverage.
+This independent lab uses three fictional sites and two generic hardware profiles. How do you decide which combinations are ready for handover? A successful network boot answers only the first question. This lab models the remaining checks and highlights missing pilot coverage.
 
 [Run the lab](docs/Runbook.md) · [Investigate a failed domain join](docs/Case-study.md) · [Inspect sample runs](pilot.csv)
 
-## What the pilot revealed
+## Synthetic pilot results
 
 **6 expected pairs · 5 recorded runs · 2 ready for handover**  
 Synthetic example. Two pairs failed, one is incomplete and one has no evidence.
@@ -22,7 +22,7 @@ Synthetic example. Two pairs failed, one is incomplete and one has no evidence.
 
 ## Deployment design
 
-I worked on a Windows Server 2022 lab and Windows Server 2025 deployments across three branches. The design uses custom WinPE images, Windows installation media, domain integration and application provisioning. This independent public edition covers **host checks, endpoint verification and pilot reporting**. All sample results are synthetic. No production files or OS media are included.
+The lab design uses custom WinPE images, Windows installation media, domain integration and application provisioning. This independent public edition covers **host checks, endpoint verification and pilot reporting**. All sample results are synthetic. No production files or OS media are included.
 
 ```mermaid
 flowchart TD
@@ -49,7 +49,7 @@ From this folder in PowerShell 5.1 or later, run the following commands. No doma
 
 Expected results for [pilot.csv](pilot.csv)
 
-| Site | Dell | Lenovo |
+| Site | Model-A | Model-B |
 | --- | --- | --- |
 | North | Ready | Blocked at domain join |
 | Central | Blocked at apps | Ready |
@@ -76,7 +76,7 @@ This read-only check inspects service state and file metadata. Unknown requires 
 | Domain | Identify the installer account, package access and exit code. |
 | Apps | Verify domain trust, policy results and application launch after reboot. |
 
-In one join incident the retry succeeded with Wi-Fi disabled and Ethernet connected. That observation narrowed the investigation. Establishing a cause would require comparing both network states.
+In the [simulated join failure](docs/Case-study.md), Windows setup passes and domain membership fails. Later stages remain pending until the join is verified.
 
 **Validation status** · The fixture was independently checked against its six expected outcomes. PowerShell execution and a live WDS pilot of these public scripts are pending. The scripts do not partition disks, apply images or change domain membership.
 

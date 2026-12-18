@@ -1,10 +1,10 @@
 # Deployment runbook
 
-[Project overview](../README.md) · [Pilot data](../pilot.csv) · [Incident example](Case-study.md)
+[Project overview](../README.md) · [Pilot data](../pilot.csv) · [Lab exercise](Case-study.md)
 
 ## Design decisions
 
-A branch owns its service and image locations. A hardware family owns its WinPE driver checks. The same five acceptance stages apply across both dimensions. A change to one driver set can therefore be tested across branches without changing what qualifies as a successful handover.
+Each fictional site has its service and image locations. A hardware family owns its WinPE driver checks. The same five acceptance stages apply across both dimensions. A change to one driver set can therefore be tested across simulated sites without changing what qualifies as a successful handover.
 
 | Layer | Varies by | Evidence before advancing |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Copy the example CSV outside the repository. Keep one current run per site and m
 $options = @{
     Path = './pilot.csv'
     Sites = @('North','Central','South')
-    Models = @('Dell','Lenovo')
+    Models = @('Model-A','Model-B')
 }
 ./Get-PilotReport.ps1 @options | Format-Table
 ./Get-DeploymentSummary.ps1 @options
