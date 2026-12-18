@@ -1,0 +1,6 @@
+Site,Model,Run,Boot,Windows,Domain,Apps,Validation
+North,Dell,01,Pass,Pass,Pass,Pass,Pass
+North,Lenovo,02,Pass,Pass,Fail,Pending,Pending
+Central,Dell,03,Pass,Pass,Pass,Fail,Pending
+Central,Lenovo,04,Pass,Pass,Pass,Pass,Pass
+South,Dell,05,Pass,Pending,Pending,Pending,Pending
